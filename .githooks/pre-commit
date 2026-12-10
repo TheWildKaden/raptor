@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo_root=$(git rev-parse --show-toplevel)
+python3 "$repo_root/scripts/generate_diagram.py"
+git add "$repo_root/README.md"

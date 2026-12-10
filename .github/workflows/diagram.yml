@@ -1,0 +1,9 @@
+name: Check generated module diagram
+on: [push, pull_request]
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/generate_diagram.py --check
+      - run: bash -n install.sh modules/*.sh
