@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ $EUID -ne 0 ]]; then
+  echo 'Run with sudo on Ubuntu 24.04 or Ubuntu 24.04 under WSL2' >&2
+  exit 1
+fi
+for tool in lb debootstrap xorriso mksquashfs isohybrid; do
+  command -v "$tool" >/dev/null || { echo "Missing $tool; install build dependencies from README.md" >&2; exit 1; }
+done
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 build_dir=${RAPTOR_BUILD_DIR:-$repo_root/build}
 mkdir -p "$build_dir"
