@@ -4,7 +4,7 @@ repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 build_dir=${RAPTOR_BUILD_DIR:-$repo_root/build}
 mkdir -p "$build_dir"
 cd "$build_dir"
-lb config --distribution noble --architectures amd64 --binary-images iso-hybrid --bootloaders grub-efi --archive-areas 'main restricted universe multiverse' --mirror-bootstrap http://archive.ubuntu.com/ubuntu/ --mirror-chroot http://archive.ubuntu.com/ubuntu/ --mirror-binary http://archive.ubuntu.com/ubuntu/ --linux-flavours generic --bootappend-live 'boot=live components quiet splash'
+lb config --distribution noble --architectures amd64 --binary-images iso-hybrid --bootloader grub-efi --archive-areas 'main restricted universe multiverse' --mirror-bootstrap http://archive.ubuntu.com/ubuntu/ --mirror-chroot http://archive.ubuntu.com/ubuntu/ --mirror-binary http://archive.ubuntu.com/ubuntu/ --linux-flavours generic --bootappend-live 'boot=live components quiet splash'
 mkdir -p config/package-lists config/includes.chroot/usr/share/backgrounds/raptor config/includes.chroot/usr/share/plymouth/themes/raptor config/includes.chroot/usr/local/bin config/includes.chroot/etc/xdg/autostart
 cat > config/package-lists/raptor.list.chroot <<'PACKAGES'
 linux-image-generic
