@@ -1,6 +1,6 @@
 # Raptor Desktop
 
-Raptor is a personalized Ubuntu 24.04 LTS desktop setup with a Zorin-inspired look: a familiar bottom taskbar and app menu, dark theme, Papirus icons, Inter font, original Raptor artwork, and a custom startup watermark. It is not affiliated with Zorin OS.
+Raptor is a personalized Ubuntu 24.04 LTS desktop setup with a Zorin-inspired look: a KDE Plasma desktop, Raptor wallpaper, Papirus icons, Inter font, and a custom startup watermark. It is not affiliated with Zorin OS.
 
 ## Install
 
@@ -10,7 +10,9 @@ Start with Ubuntu 24.04 Desktop, log in to your normal account, and replace the 
 sudo bash install.sh
 ```
 
-Reboot to see the Raptor startup screen, then log in. The Plymouth BGRT theme uses the motherboard logo where the firmware places it and displays `logo.png` as the bottom watermark. This depends on your firmware exposing a BGRT image and the boot graphics mode preserving it; a fallback splash may appear on other hardware. Log out and back in if needed for desktop extensions. Open **Extensions** and enable **Dash to Panel** and **Arc Menu**. In Dash to Panel settings, place the panel at the bottom and use a height near 48 px. Arc Menu supplies the app launcher. Run `raptor-appearance light` or `raptor-appearance dark` to switch appearance.
+Reboot, choose **Plasma** at the login screen, and sign in. Raptor applies its wallpaper on first Plasma login. KDE System Settings lets you customize panels, widgets, themes, shortcuts, and window behavior. To choose another wallpaper, run `raptor-customize wallpaper /path/to/image` in a Plasma session.
+
+Linux already schedules applications across available CPU cores. Raptor does not cap core usage; task performance still depends on the application and hardware. The ISO build is still pending, so there is no ISO build setting to tune yet.
 
 ## Scope
 

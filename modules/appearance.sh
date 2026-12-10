@@ -1,12 +1,4 @@
 # module: appearance
 # depends: desktop
-cat > /usr/local/bin/raptor-appearance <<'SCRIPT'
-#!/usr/bin/env bash
-set -euo pipefail
-case "${1:-}" in
-  dark) gsettings set org.gnome.desktop.interface color-scheme prefer-dark ;;
-  light) gsettings set org.gnome.desktop.interface color-scheme prefer-light ;;
-  *) echo 'Usage: raptor-appearance dark|light'; exit 2 ;;
-esac
-SCRIPT
-chmod +x /usr/local/bin/raptor-appearance
+# KDE Plasma exposes appearance, panels, widgets, and shortcuts in System Settings.
+# The Raptor wallpaper is applied at first Plasma login by raptor-customize.

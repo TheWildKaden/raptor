@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Raptor first login
+Exec=/usr/local/bin/raptor-customize --first-login
+OnlyShowIn=KDE;
+NoDisplay=true

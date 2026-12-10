@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+wallpaper=/usr/share/backgrounds/raptor/raptor-wallpaper.svg
+case "${1:-}" in
+  --first-login)
+    marker="$HOME/.config/raptor/initialized"
+    [[ -e "$marker" ]] && exit 0
+    mkdir -p "$(dirname "$marker")"
+    ;;
+  wallpaper)
+    [[ $# -eq 2 && -f "$2" ]] || { echo 'Usage: raptor-customize wallpaper /path/to/image' >&2; exit 2; }
+    wallpaper=$(realpath "$2")
+    ;;
+  --help|help)
+    echo 'Usage: raptor-customize wallpaper /path/to/image'; exit 0 ;;
+  *) echo 'Usage: raptor-customize wallpaper /path/to/image' >&2; exit 2 ;;
+esac
+command -v plasma-apply-wallpaperimage >/dev/null || { echo 'Run this in a KDE Plasma session' >&2; exit 1; }
+plasma-apply-wallpaperimage "$wallpaper"
+if [[ ${1:-} == --first-login ]]; then touch "$marker"; fi

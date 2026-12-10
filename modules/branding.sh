@@ -1,6 +1,6 @@
 # module: branding
 # depends: appearance
-cat > /etc/issue.d/raptor.issue <<'ISSUE'
+install -Dm644 /dev/stdin /etc/issue.d/raptor.issue <<'ISSUE'
 Raptor Desktop on Ubuntu 24.04 LTS
 ISSUE
-echo 'Raptor installed. Log out and back in, then enable Dash to Panel and Arc Menu in Extensions.'
+echo 'Raptor installed. Select Plasma at login; its first login applies the Raptor wallpaper.'
