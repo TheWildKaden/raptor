@@ -1,0 +1,10 @@
+[Plymouth Theme]
+Name=Raptor BGRT
+Description=Preserve firmware BGRT logo and show a custom bottom watermark
+ModuleName=bgrt
+
+[bgrt]
+ImageDir=/usr/share/plymouth/themes/raptor
+Watermark=/usr/share/plymouth/themes/raptor/logo.png
+BackgroundStartColor=0x080d1c
+BackgroundEndColor=0x080d1c
