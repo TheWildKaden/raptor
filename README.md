@@ -43,3 +43,7 @@ flowchart LR
     install --> validate
 ```
 <!-- END GENERATED MODULE DIAGRAM -->
+
+## ISO builds
+
+Run the **Build Raptor ISO** workflow in GitHub Actions, or run `sudo bash scripts/build-iso.sh` on Ubuntu 24.04 with `live-build`, `xorriso`, `squashfs-tools`, and `debootstrap` installed. Local builds keep `build/cache` so repeat builds can reuse downloaded packages. GitHub Actions caches that directory between runs. The build places `raptor-noble-amd64.iso` and its SHA-256 file at the repository root when successful. The image includes the desktop packages in its compressed filesystem; it does not download them during live startup. Boot and installation still require testing before a release.
