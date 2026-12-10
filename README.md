@@ -14,7 +14,7 @@ Reboot to see the Raptor startup screen, then log in. The Plymouth BGRT theme us
 
 ## Scope
 
-This project is a visual customization; no performance claim has been benchmarked. This setup keeps Ubuntu's package sources, updates, installer, and OS identity. It does not create a bootable ISO or replace Ubuntu branding throughout the system. Make a backup before changing your everyday computer. The installer is intended for a fresh Ubuntu 24.04 GNOME desktop and requires an internet connection.
+The installer checks its artwork and PNG before making changes and restores the previous Plymouth theme if boot splash setup fails. It does not partition disks. Test on spare hardware or a VM before using it on your main computer. This project is a visual customization; no performance claim has been benchmarked. This setup keeps Ubuntu's package sources, updates, installer, and OS identity. It does not create a bootable ISO or replace Ubuntu branding throughout the system. Make a backup before changing your everyday computer. The installer is intended for a fresh Ubuntu 24.04 GNOME desktop and requires an internet connection.
 
 The installer is divided into `modules/*.sh`. The Mermaid diagram below is generated from their `# depends:` metadata. GitHub renders it as a preview. To update it automatically on each local commit, run `git config core.hooksPath .githooks` once in your clone. CI checks the diagram on every push and pull request, including commits made without the hook.
 
